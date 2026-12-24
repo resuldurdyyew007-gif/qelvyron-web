@@ -1,1 +1,171 @@
-index.html
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resul Durdyyev — QELVYRON</title>
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --surface: #15171c;
+      --text: #eceef2;
+      --muted: #9aa0ab;
+      --border: rgba(255, 255, 255, .10);
+      --accent: #10a37f;
+      --accent-soft: rgba(16, 163, 127, .14);
+    }
+    html[data-theme="light"] {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #111318;
+      --muted: #5c6470;
+      --border: rgba(17, 19, 24, .10);
+      --accent: #0d8a6c;
+      --accent-soft: rgba(13, 138, 108, .11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent-soft); border: 1px solid rgba(16,163,127,.45);
+      color: var(--accent); display: grid; place-items: center; font-weight: 800;
+    }
+    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    .btn {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hero { padding: 64px 0 40px; display: flex; flex-direction: column; gap: 18px; }
+    .tag {
+      width: fit-content; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -.03em; }
+    .hero p { max-width: 640px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card h3 { font-size: 16px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    section { margin-top: 52px; }
+    h2 { font-size: 22px; margin-bottom: 14px; letter-spacing: -.02em; }
+    form { display: grid; gap: 12px; max-width: 560px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    footer {
+      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="mark">Q</span><span>QELVYRON</span></div>
+      <nav>
+        <a href="#projeler">Projeler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#iletisim">İletişim</a>
+        <button class="btn" id="themeToggle" type="button">◐ Tema</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="tag">Created by Resul Durdyyev</span>
+        <h1>Masaüstü yapay zekâ, otomasyon ve modern arayüzler.</h1>
+        <p>
+          Ben Resul Durdyyev. Çok ajanlı masaüstü asistanım <strong>QELVYRON</strong>,
+          yerel/bulut LLM entegrasyonu ve sade kullanıcı deneyimi üzerine projeler geliştiriyorum.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projeler">Projeleri İncele</a>
+          <a class="btn" href="#iletisim">İletişime Geç</a>
+        </div>
+      </section>
+
+      <section id="projeler">
+        <h2>Projeler</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>QELVYRON Desktop</h3>
+            <p>6 uzman ajan, TR/EN/RU sesli çeviri hattı ve pywebview tabanlı masaüstü kontrol merkezi.</p>
+          </article>
+          <article class="card">
+            <h3>Yerel &amp; Bulut LLM Köprüsü</h3>
+            <p>Ollama, Groq, Gemini ve OpenAI sağlayıcıları arasında tek ayar üzerinden geçiş altyapısı.</p>
+          </article>
+          <article class="card">
+            <h3>Web &amp; Telemetri Hattı</h3>
+            <p>Önbellekli sistem metrikleri ve tarayıcı yönlendirmesiz arama/hava durumu modülü.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="hakkimda">
+        <h2>Hakkımda</h2>
+        <div class="card">
+          <p>
+            Python, masaüstü arayüz mimarisi ve pratik yapay zekâ araçları geliştiriyorum.
+            Odak noktam; hızlı açılan, sade ve gerçek iş akışlarına uyum sağlayan sistemler kurmak.
+          </p>
+        </div>
+      </section>
+
+      <section id="iletisim">
+        <h2>İletişim</h2>
+        <form id="contactForm">
+          <input type="text" placeholder="Adınız" required />
+          <input type="email" placeholder="E-posta adresiniz" required />
+          <textarea rows="4" placeholder="Mesajınız..." required></textarea>
+          <button class="btn primary" type="submit">Mesaj Hazırla</button>
+          <span id="formStatus" style="font-size:13px;color:var(--accent);"></span>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>QELVYRON Web</span>
+      <span>Created by Resul Durdyyev</span>
+    </footer>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const saved = localStorage.getItem("site_theme") || "dark";
+    html.setAttribute("data-theme", saved);
+    document.getElementById("themeToggle").onclick = () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("site_theme", next);
+    };
+    document.getElementById("contactForm").onsubmit = (e) => {
+      e.preventDefault();
+      document.getElementById("formStatus").textContent = "Form doğrulandı; bağlamak için Formspree veya kendi API endpoint'ini ekle.";
+    };
+  </script>
+</body>
+</html>
