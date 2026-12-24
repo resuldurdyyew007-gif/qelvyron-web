@@ -1,222 +1,268 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resul Durdyyev — QELVYRON</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>QELVYRON</title>
   <style>
     :root {
-      --bg: #0d0e11;
-      --surface: #15171c;
-      --text: #eceef2;
-      --muted: #9aa0ab;
+      --bg: #05070c;
+      --panel: #0e121a;
+      --panel-2: #141923;
+      --text: #f3f6fb;
+      --muted: #9aa6b8;
       --border: rgba(255, 255, 255, .10);
-      --accent: #10a37f;
-      --accent-soft: rgba(16, 163, 127, .14);
-    }
-    html[data-theme="light"] {
-      --bg: #f7f8fa;
-      --surface: #ffffff;
-      --text: #111318;
-      --muted: #5c6470;
-      --border: rgba(17, 19, 24, .10);
-      --accent: #0d8a6c;
-      --accent-soft: rgba(13, 138, 108, .11);
+      --blue: #1e88ff;
+      --cyan: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      height: 100%;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
-      line-height: 1.6;
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+    .app {
+      min-height: 100dvh;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    }
     header {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--accent-soft); border: 1px solid rgba(16,163,127,.45);
-      color: var(--accent); display: grid; place-items: center; font-weight: 800;
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 20px;
     }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--text); }
-    .btn {
-      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    .icon-btn:hover { background: var(--panel); border-color: var(--border); }
+    .top-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .16em;
     }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .hero { padding: 64px 0 40px; display: flex; flex-direction: column; gap: 18px; }
-    .tag {
-      width: fit-content; padding: 5px 12px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600;
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      padding: 12px 0 24px;
     }
-    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -.03em; }
-    .hero p { max-width: 640px; color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
     }
-    .card h3 { font-size: 16px; }
-    .card p { color: var(--muted); font-size: 14px; }
-    section { margin-top: 52px; }
-    h2 { font-size: 22px; margin-bottom: 14px; letter-spacing: -.02em; }
-    form { display: grid; gap: 12px; max-width: 560px; }
-    input, textarea {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-family: inherit; font-size: 14px; outline: none;
+    .logo-ring {
+      width: 148px; height: 148px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(30,136,255,.22) 0%, rgba(5,7,12,0) 70%);
+      position: relative;
     }
-    input:focus, textarea:focus { border-color: var(--accent); }
-    footer {
-      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      color: var(--muted); font-size: 13px;
+    .logo-ring::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(56,189,248,.35);
+      transform: rotate(-22deg) scaleY(.58);
+      box-shadow: 0 0 24px rgba(30,136,255,.35);
     }
-    @media (max-width: 680px) {
-      .wrap {
-        padding: 16px 14px 48px;
-      }
-      header {
-        flex-wrap: wrap;
-        gap: 10px;
-        padding-bottom: 16px;
-      }
-      nav {
-        width: 100%;
-        overflow-x: auto;
-        gap: 12px;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-      nav::-webkit-scrollbar {
-        display: none;
-      }
-      nav a,
-      .btn {
-        white-space: nowrap;
-        min-height: 40px;
-      }
-      .hero {
-        padding: 36px 0 24px;
-        gap: 14px;
-      }
-      .hero p {
-        font-size: 15px;
-      }
-      .hero-actions {
-        flex-direction: column;
-      }
-      .hero-actions .btn {
-        width: 100%;
-        justify-content: center;
-      }
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      section {
-        margin-top: 36px;
-      }
-      footer {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 44px;
-      }
+    .logo-q {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(180deg, #67e8f9 0%, #1e88ff 65%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(30,136,255,.55));
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: .14em;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .subtitle strong { color: var(--cyan); font-weight: 600; }
+    .actions {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .action-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .action-card:hover { background: var(--panel-2); border-color: rgba(56,189,248,.35); }
+    .action-left { display: flex; align-items: center; gap: 12px; }
+    .action-icon { color: var(--cyan); font-size: 18px; width: 22px; text-align: center; }
+    .chev { color: var(--muted); font-size: 18px; }
+    .messages {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .messages.active { display: flex; }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .msg.user { align-self: flex-end; background: rgba(30,136,255,.18); border-color: rgba(30,136,255,.4); }
+    .composer {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 8px 8px 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .send-btn {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blue);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    @media (max-width: 600px) {
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .action-card { padding: 14px 12px; font-size: 14px; border-radius: 16px; }
+      h1 { font-size: 26px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app">
     <header>
-      <div class="brand"><span class="mark">Q</span><span>QELVYRON</span></div>
-      <nav>
-        <a href="#projeler">Projeler</a>
-        <a href="#hakkimda">Hakkımda</a>
-        <a href="#iletisim">İletişim</a>
-        <button class="btn" id="themeToggle" type="button">◐ Tema</button>
-      </nav>
+      <button class="icon-btn" type="button" aria-label="Menü" onclick="pushNote('Menü: QELVYRON Web v1')">☰</button>
+      <div class="top-title">QELVYRON</div>
+      <button class="icon-btn" type="button" aria-label="Ayarlar" onclick="pushNote('Ayarlar: Demo arayüz aktif.')">⚙</button>
     </header>
 
-    <main>
+    <main class="stage">
       <section class="hero">
-        <span class="tag">Created by Resul Durdyyev</span>
-        <h1>Masaüstü yapay zekâ, otomasyon ve modern arayüzler.</h1>
-        <p>
-          Ben Resul Durdyyev. Çok ajanlı masaüstü asistanım <strong>QELVYRON</strong>,
-          yerel/bulut LLM entegrasyonu ve sade kullanıcı deneyimi üzerine projeler geliştiriyorum.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projeler">Projeleri İncele</a>
-          <a class="btn" href="#iletisim">İletişime Geç</a>
-        </div>
+        <div class="logo-ring"><span class="logo-q">Q</span></div>
+        <h1>QELVYRON</h1>
+        <p class="subtitle">Selam, ben <strong>QELVYRON</strong>.<br />Size nasıl yardımcı olabilirim?</p>
       </section>
 
-      <section id="projeler">
-        <h2>Projeler</h2>
-        <div class="grid">
-          <article class="card">
-            <h3>QELVYRON Desktop</h3>
-            <p>6 uzman ajan, TR/EN/RU sesli çeviri hattı ve pywebview tabanlı masaüstü kontrol merkezi.</p>
-          </article>
-          <article class="card">
-            <h3>Yerel &amp; Bulut LLM Köprüsü</h3>
-            <p>Ollama, Groq, Gemini ve OpenAI sağlayıcıları arasında tek ayar üzerinden geçiş altyapısı.</p>
-          </article>
-          <article class="card">
-            <h3>Web &amp; Telemetri Hattı</h3>
-            <p>Önbellekli sistem metrikleri ve tarayıcı yönlendirmesiz arama/hava durumu modülü.</p>
-          </article>
-        </div>
+      <section class="actions">
+        <button class="action-card" type="button" onclick="quickPrompt('Bilgi al')">
+          <span class="action-left"><span class="action-icon">💬</span><span>Bilgi al</span></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="action-card" type="button" onclick="quickPrompt('Kod yaz')">
+          <span class="action-left"><span class="action-icon">&lt;/&gt;</span><span>Kod yaz</span></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="action-card" type="button" onclick="quickPrompt('Fikir ver')">
+          <span class="action-left"><span class="action-icon">💡</span><span>Fikir ver</span></span>
+          <span class="chev">›</span>
+        </button>
+        <button class="action-card" type="button" onclick="quickPrompt('Araştır')">
+          <span class="action-left"><span class="action-icon">🔍</span><span>Araştır</span></span>
+          <span class="chev">›</span>
+        </button>
       </section>
 
-      <section id="hakkimda">
-        <h2>Hakkımda</h2>
-        <div class="card">
-          <p>
-            Python, masaüstü arayüz mimarisi ve pratik yapay zekâ araçları geliştiriyorum.
-            Odak noktam; hızlı açılan, sade ve gerçek iş akışlarına uyum sağlayan sistemler kurmak.
-          </p>
-        </div>
-      </section>
-
-      <section id="iletisim">
-        <h2>İletişim</h2>
-        <form id="contactForm">
-          <input type="text" placeholder="Adınız" required />
-          <input type="email" placeholder="E-posta adresiniz" required />
-          <textarea rows="4" placeholder="Mesajınız..." required></textarea>
-          <button class="btn primary" type="submit">Mesaj Hazırla</button>
-          <span id="formStatus" style="font-size:13px;color:var(--accent);"></span>
-        </form>
-      </section>
+      <section class="messages" id="messages"></section>
     </main>
 
-    <footer>
-      <span>QELVYRON Web</span>
-      <span>Created by Resul Durdyyev</span>
-    </footer>
+    <form class="composer" id="composer">
+      <label class="icon-btn" style="width:32px;height:32px;font-size:16px;cursor:pointer;">
+        📎 <input type="file" hidden onchange="pushNote(this.files[0] ? 'Dosya seçildi: ' + this.files[0].name : 'Dosya iptal edildi.')" />
+      </label>
+      <input id="promptInput" type="text" placeholder="Mesajınızı yazın..." autocomplete="off" />
+      <button class="send-btn" type="submit" aria-label="Gönder">↑</button>
+    </form>
   </div>
 
   <script>
-    const html = document.documentElement;
-    const saved = localStorage.getItem("site_theme") || "dark";
-    html.setAttribute("data-theme", saved);
-    document.getElementById("themeToggle").onclick = () => {
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      localStorage.setItem("site_theme", next);
-    };
-    document.getElementById("contactForm").onsubmit = (e) => {
+    const box = document.getElementById("messages");
+    const form = document.getElementById("composer");
+    const input = document.getElementById("promptInput");
+
+    function addMsg(text, role) {
+      box.classList.add("active");
+      const el = document.createElement("div");
+      el.className = "msg " + role;
+      el.textContent = text;
+      box.appendChild(el);
+      el.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+    function pushNote(text) { addMsg(text, "bot"); }
+    function quickPrompt(topic) {
+      addMsg(topic, "user");
+      addMsg(topic + " modu hazır. Gerçek yanıt için bir API veya sunucu bağlantısı eklemen gerekir.", "bot");
+    }
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      document.getElementById("formStatus").textContent = "Form doğrulandı; bağlamak için Formspree veya kendi API endpoint'ini ekle.";
-    };
+      const val = input.value.trim();
+      if (!val) return;
+      addMsg(val, "user");
+      addMsg("Bu statik GitHub Pages sürümünde sohbet yanıtı simüle edilir.", "bot");
+      input.value = "";
+    });
   </script>
 </body>
 </html>
